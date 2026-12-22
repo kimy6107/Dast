@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="דאסט 67109" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="app/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="app/icons/icon-192.png" />
+  <title>ערכת לימוד אינטראקטיבית — מבני נתונים (67109) | דאסט 95+</title>
+  <link rel="stylesheet" href="app/css/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Top Mobile / Utility Header -->
+    <header class="topbar no-print">
+      <div class="topbar-right">
+        <button id="sidebar-toggle" class="icon-btn" title="פתח/סגור תפריט" aria-label="פתח תפריט">☰</button>
+        <div class="brand" onclick="App.navigate('dashboard')">
+          <span class="brand-badge">67109</span>
+          <div class="brand-text">
+            <strong>דאסט 95+</strong>
+            <span>ערכת לימוד אינטראקטיבית — מבני נתונים</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="global-search-wrap">
+          <input id="global-search" type="search" placeholder="חיפוש מהיר: משפט האב, AVL, Kosaraju, גיבוב, טענת הטווח..." autocomplete="off" />
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+      </div>
+
+      <div class="topbar-left">
+        <button id="btn-formula-modal" class="pill-btn accent-soft" title="פתח דף נוסחאות רשמי של 67109">📐 דף נוסחאות</button>
+        <button id="btn-theme" class="icon-btn" title="החלף מצב בהיר/כהה" aria-label="החלף ערכת נושא">☀️</button>
+        <button id="btn-backup" class="icon-btn" title="גיבוי ושחזור התקדמות (JSON)" aria-label="גיבוי ושחזור">💾</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Sidebar Navigation -->
+      <aside id="sidebar" class="sidebar no-print">
+        <div class="sidebar-progress-card">
+          <div class="sp-row">
+            <span>מוכנות למבחן</span>
+            <strong id="sidebar-readiness-pct">0%</strong>
+          </div>
+          <div class="progress-bar"><div id="sidebar-readiness-bar" class="progress-fill" style="width:0%"></div></div>
+          <div class="sp-meta">
+            <span id="sidebar-streak">🔥 יום 1</span>
+            <span id="sidebar-due-srs">🧠 0 כרטיסיות לחזרה</span>
+          </div>
+        </div>
+
+        <nav class="nav-section">
+          <div class="nav-title">ניווט ראשי</div>
+          <button class="nav-item" data-view="dashboard">🏠 לוח בקרה ומעקב שליטה</button>
+          <button class="nav-item" data-view="roadmap">📅 תוכנית עבודה ל-35 יום</button>
+          <button class="nav-item" data-view="labs">🧪 מעבדות ויזואליות אינטראקטיביות</button>
+          <button class="nav-item" data-view="exams">📝 סימולטור מבחנים (5 מבחנים מלאים)</button>
+          <button class="nav-item" data-view="flashcards">🃏 כרטיסיות חזרה מרווחת (SRS)</button>
+          <button class="nav-item" data-view="weakspots">🎯 תור נקודות חולשה וטעויות</button>
+          <button class="nav-item" data-view="cheatsheet">🖨️ דף נוסחאות וסיכום להדפסה</button>
+        </nav>
+
+        <nav class="nav-section">
+          <div class="nav-title">12 יחידות הלימוד (כיסוי 100% + השלמות)</div>
+          <div id="sidebar-modules-list" class="modules-nav-list"></div>
+        </nav>
+      </aside>
+
+      <!-- Main Content Stage -->
+      <main id="main-content" class="main-content">
+        <div class="loading-state">טוען את ערכת הלימוד...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Official 67109 Formula Sheet Modal -->
+  <div id="formula-modal" class="modal hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="App.closeModal('formula-modal')"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2>📐 דף הנוסחאות הרשמי — מבני נתונים (67109)</h2>
+        <div class="modal-actions">
+          <button class="pill-btn" onclick="window.print()">🖨️ הדפס</button>
+          <button class="icon-btn" onclick="App.closeModal('formula-modal')">✕</button>
+        </div>
+      </div>
+      <div id="formula-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div id="backup-modal" class="modal hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="App.closeModal('backup-modal')"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2>💾 גיבוי ושחזור התקדמות</h2>
+        <button class="icon-btn" onclick="App.closeModal('backup-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted">ההתקדמות שלך (יחידות שסיימת, תוצאות בחנים, טיוטות לשאלות פתוחות, מחווני מבחנים וסטטוס כרטיסיות SRS) נשמרת אוטומטית בדפדפן. מומלץ להוריד קובץ גיבוי JSON אחת לכמה ימים או כשעוברים מחשב.</p>
+        <div class="backup-actions">
+          <button class="btn primary" onclick="StudyState.exportJSON()">⬇️ הורד קובץ גיבוי (.json)</button>
+          <label class="btn secondary file-btn">
+            ⬆️ ייבא קובץ גיבוי (.json)
+            <input id="import-json-input" type="file" accept=".json" style="display:none" onchange="StudyState.importJSON(event)" />
+          </label>
+        </div>
+        <hr class="divider" />
+        <div class="danger-zone">
+          <h4>איפוס נתונים</h4>
+          <p class="muted small">פעולה זו מוחקת את כל ההתקדמות המקומית ומתחילה מאפס.</p>
+          <button class="btn danger-outline" onclick="App.confirmReset()">🗑️ אפס את כל ההתקדמות</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container no-print"></div>
+
+  <!-- Classic Script Loading (100% file:// Offline Compatible, Zero CORS Issues) -->
+  <script src="app/js/math-render.js"></script>
+  <script src="app/js/state.js"></script>
+  <script src="app/data/roadmap-and-formulas.js"></script>
+  <script src="app/data/modules-part1.js"></script>
+  <script src="app/data/modules-part2.js"></script>
+  <script src="app/data/modules-part3.js"></script>
+  <script src="app/data/flashcards.js"></script>
+  <script src="app/data/exams-past.js"></script>
+  <script src="app/data/exams-mock.js"></script>
+  <script src="app/js/visualizers.js"></script>
+  <script src="app/js/exam-engine.js"></script>
+  <script src="app/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').then(function () {
+          if (!localStorage.getItem('dast_pwa_offline_notified') && window.App && App.toast) {
+            localStorage.setItem('dast_pwa_offline_notified', '1');
+            App.toast('📲 הערכה נשמרה לעבודה 100% אופליין במכשיר!');
+          }
+        }).catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
